@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ draft.title }}</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <article class="chapter">
+    <h1 class="chapter-title">{{ draft.title }}</h1>
+
+    {% if draft.hook %}
+      <section class="hook">
+        {% if draft.hook.asset_id %}
+          <figure class="role-critical">
+            <img src="images/{{ draft.hook.asset_id }}" alt="">
+          </figure>
+        {% endif %}
+        {% for para in draft.hook.paragraphs %}
+          <p class="tag-{{ para.tag }}">{{ para.text }}</p>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% for block in draft.blocks %}
+      <section class="block" id="{{ block.id }}">
+        {% for phase in block.phases %}
+          <div class="phase phase-{{ phase.phase }}">
+            <h3 class="phase-label">{{ phase.phase | phase_label }}</h3>
+            {% for para in phase.paragraphs %}
+              {% if para.tag == 'callout' %}
+                <aside class="callout">{{ para.text }}</aside>
+              {% else %}
+                <p class="tag-{{ para.tag }}">{{ para.text }}</p>
+              {% endif %}
+              {% for aref in para.asset_refs or [] %}
+                <figure class="role-decorative" style="width: {{ 'decorative' | role_width }}%;">
+                  <img src="images/{{ aref }}" alt="">
+                </figure>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+
+    {% if draft.summary %}
+      <section class="summary">
+        {% for para in draft.summary.paragraphs %}<p>{{ para.text }}</p>{% endfor %}
+      </section>
+    {% endif %}
+
+    {% if draft.key_words %}
+      <section class="key-words">
+        <h3>Key Words</h3>
+        <dl>
+        {% for kw in draft.key_words %}
+          <dt>{{ kw.term }}</dt><dd>{{ kw.gloss }}</dd>
+        {% endfor %}
+        </dl>
+      </section>
+    {% endif %}
+
+    {% if practice and practice.practice %}
+      <section class="practice">
+        <h2>Practice</h2>
+        <ol>
+        {% for q in practice.practice %}
+          <li class="q-{{ q.type }}">
+            <p class="stem">{{ q.stem }}</p>
+            {% if q.options %}
+              <ol class="options" type="a">
+                {% for opt in q.options %}<li>{{ opt.text }}</li>{% endfor %}
+              </ol>
+            {% endif %}
+          </li>
+        {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+
+    {% if draft.misconception_glossary %}
+      <section class="misconceptions">
+        <h3>Common slip-ups</h3>
+        <ul>
+        {% for m in draft.misconception_glossary %}
+          <li><strong>{{ m.code }}</strong>: {{ m.summary }}</li>
+        {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </article>
+</body>
+</html>

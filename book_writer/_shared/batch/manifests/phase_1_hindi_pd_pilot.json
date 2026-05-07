@@ -1,0 +1,65 @@
+{
+  "manifest_id": "phase_1_hindi_pd_pilot",
+  "description": "Phase 1 pilot: 5 PD Hindi chapters across Cl 5-7 to validate end-to-end pipeline before scaling.",
+  "language": "hindi",
+  "chapters": [
+    {
+      "grade": 5,
+      "textbook": "Veena",
+      "chapter_id": "ch12_nehru_vasiyat",
+      "ncert_pdf": "/path/to/veena_cl5_ch12.pdf",
+      "image_folder": "/path/to/veena_cl5_ch12_images/",
+      "ncert_edition": "Veena-2024-r1",
+      "english_chunk_path": null,
+      "expected_author": "Jawaharlal Nehru",
+      "expected_pd_status": "PD since Jan 2025",
+      "notes": "Bharat ki Khoj — newly PD; safe pilot"
+    },
+    {
+      "grade": 6,
+      "textbook": "Malhar",
+      "chapter_id": "ch3_premchand_idgah",
+      "ncert_pdf": "/path/to/malhar_cl6_ch3.pdf",
+      "image_folder": "/path/to/malhar_cl6_ch3_images/",
+      "ncert_edition": "Malhar-2024-r1",
+      "english_chunk_path": null,
+      "expected_author": "Premchand",
+      "expected_pd_status": "PD since 1996"
+    },
+    {
+      "grade": 6,
+      "textbook": "Malhar",
+      "chapter_id": "ch7_kabir_dohe",
+      "ncert_pdf": "/path/to/malhar_cl6_ch7.pdf",
+      "image_folder": "/path/to/malhar_cl6_ch7_images/",
+      "ncert_edition": "Malhar-2024-r1",
+      "english_chunk_path": null,
+      "expected_author": "Kabir",
+      "expected_pd_status": "PD (15th century)",
+      "notes": "Tests bhaavarth pipeline (Agent 5b) — moral_rights_critical=true"
+    },
+    {
+      "grade": 7,
+      "textbook": "Vasant",
+      "chapter_id": "ch4_premchand_kanjoos",
+      "ncert_pdf": "/path/to/vasant_cl7_ch4.pdf",
+      "image_folder": "/path/to/vasant_cl7_ch4_images/",
+      "ncert_edition": "Vasant-2024",
+      "english_chunk_path": null,
+      "expected_author": "Premchand",
+      "expected_pd_status": "PD since 1996"
+    },
+    {
+      "grade": 7,
+      "textbook": "Vasant",
+      "chapter_id": "ch6_subhadra_jhansi_rani",
+      "ncert_pdf": "/path/to/vasant_cl7_ch6.pdf",
+      "image_folder": "/path/to/vasant_cl7_ch6_images/",
+      "ncert_edition": "Vasant-2024",
+      "english_chunk_path": null,
+      "expected_author": "Subhadra Kumari Chauhan",
+      "expected_pd_status": "PD since 2008",
+      "notes": "Khoob Ladi Mardani — testing bhaavarth on female poet"
+    }
+  ]
+}

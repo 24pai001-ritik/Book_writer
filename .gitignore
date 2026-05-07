@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Source corpus (private — never ship)
+subjects/*/corpus/*.pdf
+subjects/*/corpus/*/*.pdf
+
+# Per-chapter run dossiers (kept locally, not versioned)
+subjects/*/runs/*/
+
+# N-gram index (rebuildable from corpus)
+subjects/*/spec/ngram_index.sqlite
+
+# Smoke runs
+subjects/*/runs/_smoke/
+
+# Legacy archive
+_legacy/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets / credentials
+.env
+.env.local
+.gcp/
+*.key
+*.pem

@@ -1,0 +1,26 @@
+{
+  "title": "Vocation",
+  "author": "Rabindranath Tagore",
+  "author_death_year": 1941,
+  "publication_year": 1913,
+  "ncert_class": 5,
+  "ncert_textbook": "Santoor",
+  "ncert_chapter_id": "ch9_vocation",
+  "ncert_edition": "Santoor-2024",
+  "approx_wordcount": 280,
+  "page_count": 2,
+  "figures": [
+    {"page": 1, "rough_position": "top", "caption_present": false}
+  ],
+  "genre": "poetry",
+  "themes": ["aspiration", "envy of unstructured-life", "child's-eye view"],
+  "period_movement": "Bengali Renaissance",
+  "characters": [
+    {"name": "speaker", "function": "narrator-child"},
+    {"name": "hawker", "function": "object-of-aspiration"},
+    {"name": "gardener", "function": "object-of-aspiration"},
+    {"name": "watchman", "function": "object-of-aspiration"}
+  ],
+  "setting": {"type": "lane-and-school", "narrative_role": "scaffold for daily routine"},
+  "language": "english"
+}

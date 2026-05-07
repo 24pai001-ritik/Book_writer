@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reasonify Editorial Review</title>
+<style>
+  :root {
+    --bg: #f7f6f1;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e5e2d4;
+    --pass: #2d6a3a;
+    --warn: #b07c00;
+    --fail: #b22222;
+    --accent: #344e6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  header .meta { color: var(--muted); font-size: 13px; }
+  main {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 16px;
+    padding: 16px 24px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 14px 0 6px;
+  }
+  .verdict-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .verdict-PASS { background: #d4ecdb; color: var(--pass); }
+  .verdict-BORDERLINE { background: #fbe9b6; color: var(--warn); }
+  .verdict-FAIL { background: #f3cfcf; color: var(--fail); }
+  .check-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0eee2;
+    font-size: 14px;
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-row .name { font-weight: 500; }
+  .check-row .verdict { font-size: 11px; }
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  button {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: inherit;
+  }
+  button:hover { background: #f0eee2; }
+  button.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  button.primary:hover { background: #2a3f56; }
+  button.danger {
+    background: var(--fail);
+    color: white;
+    border-color: var(--fail);
+  }
+  button.danger:hover { background: #911818; }
+  button.success {
+    background: var(--pass);
+    color: white;
+    border-color: var(--pass);
+  }
+  button.success:hover { background: #1f4a26; }
+  textarea, input[type=text] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .section-block {
+    border-left: 3px solid var(--line);
+    padding-left: 14px;
+    margin-bottom: 18px;
+  }
+  .section-block.flagged { border-left-color: var(--fail); background: #fff7f7; padding: 8px 14px; }
+  .section-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .section-actions a {
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .section-actions a:hover { text-decoration: underline; }
+  .meta-row {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  pre.json {
+    background: #fafaf6;
+    border: 1px solid var(--line);
+    padding: 10px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 3px;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  details summary { cursor: pointer; padding: 6px 0; font-weight: 500; }
+  details summary:hover { color: var(--accent); }
+  .upload-area {
+    border: 2px dashed var(--line);
+    border-radius: 4px;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    background: white;
+  }
+  .upload-area.dragover { border-color: var(--accent); background: #f0f4f8; }
+  .upload-area input { display: none; }
+  .signature-block {
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: 13px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-left: 4px;
+  }
+  .badge.HARD { background: #f3cfcf; color: var(--fail); }
+  .badge.SOFT { background: #fbe9b6; color: var(--warn); }
+  .badge.INFO { background: #e6e6e6; color: var(--muted); }
+  .empty-state {
+    color: var(--muted);
+    text-align: center;
+    padding: 80px 20px;
+    font-size: 14px;
+  }
+  .help-text {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Reasonify Editorial Review</h1>
+  <div class="meta" id="meta-display">No chunk loaded</div>
+</header>
+
+<main>
+  <div id="left-pane">
+    <div class="card" id="upload-card">
+      <h2>Load Run</h2>
+      <p class="help-text">Drop a run folder's <code>chapter_draft.json</code> + <code>audit_report.json</code> here, or use the file pickers below.</p>
+      <div class="upload-area" id="drop-zone">
+        Drag JSON files here, or
+        <br>
+        <label for="file-chunk" style="cursor: pointer; color: var(--accent); text-decoration: underline; margin-top: 8px; display: inline-block;">choose chapter_draft.json</label>
+        <input type="file" id="file-chunk" accept=".json">
+        <br>
+        <label for="file-audit" style="cursor: pointer; color: var(--accent); text-decoration: underline;">choose audit_report.json</label>
+        <input type="file" id="file-audit" accept=".json">
+        <br>
+        <label for="file-dossier" style="cursor: pointer; color: var(--accent); text-decoration: underline;">choose provenance_dossier.json (optional)</label>
+        <input type="file" id="file-dossier" accept=".json">
+      </div>
+    </div>
+
+    <div id="chunk-display"></div>
+  </div>
+
+  <div id="right-pane">
+    <div class="card">
+      <h2>Audit verdict</h2>
+      <div id="audit-summary">
+        <div class="empty-state">Load a run to see audit results</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Reviewer actions</h2>
+      <div id="reviewer-actions">
+        <p class="help-text">Sign off when satisfied. The signed package is saved as <code>review_signoff.json</code> for the provenance dossier.</p>
+        <input type="text" id="reviewer-name" placeholder="Reviewer name" style="margin-bottom: 8px;">
+        <input type="text" id="reviewer-role" placeholder="Role (e.g. Senior Editor / Hindi Scholar)" style="margin-bottom: 8px;">
+        <textarea id="review-notes" placeholder="Notes (optional). Include reasons for any per-section overrides." rows="4"></textarea>
+        <div class="controls" style="margin-top: 12px;">
+          <button class="success" onclick="signOff('approved')">✓ Approve</button>
+          <button onclick="signOff('approved_with_changes')">Approve with changes</button>
+          <button class="danger" onclick="signOff('rejected')">✗ Reject</button>
+        </div>
+        <div class="signature-block" id="signature-block" style="display:none">
+          <div><strong>Last signoff:</strong> <span id="signoff-info"></span></div>
+          <button onclick="downloadSignoff()" style="margin-top: 8px;">Download review_signoff.json</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Provenance</h2>
+      <div id="provenance-display">
+        <div class="empty-state">No dossier loaded</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+let chunkData = null;
+let auditData = null;
+let dossierData = null;
+let perSectionDecisions = {};
+let lastSignoff = null;
+
+// ---- File loading ----
+function loadFile(input, kind) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const obj = JSON.parse(e.target.result);
+      if (kind === 'chunk') {
+        chunkData = obj;
+        renderChunk();
+      } else if (kind === 'audit') {
+        auditData = obj;
+        renderAudit();
+      } else if (kind === 'dossier') {
+        dossierData = obj;
+        renderDossier();
+      }
+      updateMeta();
+    } catch (err) {
+      alert(`Failed to parse ${kind}: ${err.message}`);
+    }
+  };
+  reader.readAsText(input.files[0]);
+}
+document.getElementById('file-chunk').addEventListener('change', e => loadFile(e.target, 'chunk'));
+document.getElementById('file-audit').addEventListener('change', e => loadFile(e.target, 'audit'));
+document.getElementById('file-dossier').addEventListener('change', e => loadFile(e.target, 'dossier'));
+
+// Drag-and-drop
+const dz = document.getElementById('drop-zone');
+['dragover', 'dragenter'].forEach(ev => dz.addEventListener(ev, e => {
+  e.preventDefault(); dz.classList.add('dragover');
+}));
+['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+}));
+dz.addEventListener('drop', e => {
+  for (const file of e.dataTransfer.files) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const obj = JSON.parse(ev.target.result);
+        const fname = file.name.toLowerCase();
+        if (fname.includes('audit')) auditData = obj;
+        else if (fname.includes('dossier') || fname.includes('provenance')) dossierData = obj;
+        else if (obj.schema && obj.schema.includes('chunk')) chunkData = obj;
+        else chunkData = obj;
+        renderChunk(); renderAudit(); renderDossier(); updateMeta();
+      } catch (err) {
+        alert(`Failed to parse ${file.name}: ${err.message}`);
+      }
+    };
+    reader.readAsText(file);
+  }
+});
+
+// ---- Rendering ----
+function updateMeta() {
+  if (!chunkData) {
+    document.getElementById('meta-display').textContent = 'No chunk loaded';
+    return;
+  }
+  const m = chunkData.chapter_metadata || {};
+  document.getElementById('meta-display').textContent =
+    `${m.title || '?'} — ${m.author || '?'} — Class ${m.ncert_class || '?'} ${m.ncert_textbook || ''} — ${m.mode || '?'}`;
+}
+
+function renderChunk() {
+  const div = document.getElementById('chunk-display');
+  if (!chunkData) { div.innerHTML = ''; return; }
+
+  const sections = [
+    'banner', 'contextual_framing', 'thematic_interpretation',
+    'craft_analysis', 'character_interpretation', 'setting_and_atmosphere',
+    'comparative_analysis', 'vocabulary_glosses', 'exam_preparation',
+  ];
+
+  let html = '';
+
+  if (chunkData.banner) {
+    html += `<div class="card"><h2>Banner (IN_COPYRIGHT)</h2><div style="background:#fbe9b6;padding:10px;border-radius:3px;font-style:italic;">${escapeHtml(chunkData.banner)}</div></div>`;
+  }
+
+  for (const section of sections) {
+    if (section === 'banner') continue;
+    const value = chunkData[section];
+    if (!value) continue;
+
+    const flagged = isFlagged(section);
+    const decision = perSectionDecisions[section] || 'pending';
+
+    html += `<div class="card"><h2>${humanize(section)} ${flagged ? '<span class="badge HARD">flagged</span>' : ''}</h2>`;
+    html += `<div class="section-block ${flagged ? 'flagged' : ''}">`;
+    html += renderSection(value);
+    html += `<div class="section-actions">`;
+    html += `<a onclick="setSectionDecision('${section}','accept')">${decision==='accept' ? '✓ ' : ''}Accept</a>`;
+    html += `<a onclick="setSectionDecision('${section}','revise')">${decision==='revise' ? '✏ ' : ''}Mark for revision</a>`;
+    html += `<a onclick="setSectionDecision('${section}','reject')">${decision==='reject' ? '✗ ' : ''}Reject</a>`;
+    html += `</div></div></div>`;
+  }
+
+  div.innerHTML = html;
+}
+
+function renderSection(value) {
+  if (typeof value === 'string') {
+    return `<div>${escapeHtml(value).replace(/\n/g, '<br>')}</div>`;
+  }
+  if (Array.isArray(value)) {
+    return `<ul>${value.map(v => `<li>${typeof v === 'string' ? escapeHtml(v) : `<pre class="json">${escapeHtml(JSON.stringify(v, null, 2))}</pre>`}</li>`).join('')}</ul>`;
+  }
+  if (typeof value === 'object') {
+    return `<pre class="json">${escapeHtml(JSON.stringify(value, null, 2))}</pre>`;
+  }
+  return escapeHtml(String(value));
+}
+
+function isFlagged(section) {
+  if (!auditData) return false;
+  for (const c of (auditData.checks || [])) {
+    if (c.verdict === 'FAIL' || c.verdict === 'BORDERLINE') {
+      const failures = (c.failures || []).join(' ').toLowerCase();
+      if (failures.includes(section.toLowerCase())) return true;
+    }
+  }
+  return false;
+}
+
+function renderAudit() {
+  const div = document.getElementById('audit-summary');
+  if (!auditData) { div.innerHTML = '<div class="empty-state">Load a run to see audit results</div>'; return; }
+
+  const v = auditData.overall_verdict || 'unknown';
+  let html = `<div style="margin-bottom:14px"><span class="verdict-pill verdict-${v}">${v}</span></div>`;
+  html += `<div>`;
+  for (const c of (auditData.checks || [])) {
+    html += `<div class="check-row"><span class="name">${c.name}<span class="badge ${c.severity}">${c.severity}</span></span><span class="verdict-pill verdict-${c.verdict}">${c.verdict}</span></div>`;
+    if (c.failures && c.failures.length) {
+      html += `<div class="help-text" style="padding-left:8px;color:var(--fail)">${c.failures.map(escapeHtml).join('; ')}</div>`;
+    }
+  }
+  html += `</div>`;
+  html += `<details style="margin-top:12px"><summary>Raw audit JSON</summary><pre class="json">${escapeHtml(JSON.stringify(auditData, null, 2))}</pre></details>`;
+  div.innerHTML = html;
+}
+
+function renderDossier() {
+  const div = document.getElementById('provenance-display');
+  if (!dossierData) { div.innerHTML = '<div class="empty-state">No dossier loaded</div>'; return; }
+  let html = `<div class="meta-row"><strong>Chunk ID:</strong> ${escapeHtml(dossierData.chunk_id || 'n/a')}</div>`;
+  html += `<div class="meta-row"><strong>Mode:</strong> ${escapeHtml(dossierData.mode || 'n/a')}</div>`;
+  html += `<div class="meta-row"><strong>NCERT edition:</strong> ${escapeHtml(dossierData.ncert_edition || 'n/a')}</div>`;
+  html += `<div class="meta-row"><strong>OTS anchored:</strong> ${dossierData.ots_anchored ? '✓' : 'pending'}</div>`;
+  html += `<details style="margin-top:8px"><summary>Agent log</summary>`;
+  for (const a of (dossierData.agents || [])) {
+    html += `<div class="meta-row" style="margin-top:6px"><strong>${escapeHtml(a.agent_id)}</strong> · ${escapeHtml(a.model || '')} · ${escapeHtml((a.timestamp || '').slice(0, 19))}</div>`;
+  }
+  html += `</details>`;
+  div.innerHTML = html;
+}
+
+function setSectionDecision(section, decision) {
+  perSectionDecisions[section] = decision;
+  renderChunk();
+}
+
+function signOff(verdict) {
+  const name = document.getElementById('reviewer-name').value.trim();
+  const role = document.getElementById('reviewer-role').value.trim();
+  const notes = document.getElementById('review-notes').value.trim();
+  if (!name) { alert('Reviewer name required'); return; }
+  if (!chunkData) { alert('No chunk loaded'); return; }
+
+  lastSignoff = {
+    schema: 'review-signoff-1.0',
+    chunk_id: chunkData.id || (chunkData.chapter_metadata || {}).ncert_chapter_id || 'unknown',
+    reviewer_name: name,
+    reviewer_role: role,
+    timestamp: new Date().toISOString(),
+    overall_decision: verdict,
+    per_section_decisions: { ...perSectionDecisions },
+    notes: notes,
+    audit_verdict_at_signoff: auditData ? auditData.overall_verdict : null,
+    chunk_metadata_snapshot: chunkData.chapter_metadata || null,
+  };
+  document.getElementById('signature-block').style.display = 'block';
+  document.getElementById('signoff-info').textContent = `${name} (${role || 'reviewer'}) — ${verdict} — ${lastSignoff.timestamp.slice(0, 19)}`;
+}
+
+function downloadSignoff() {
+  if (!lastSignoff) { alert('No signoff yet'); return; }
+  const blob = new Blob([JSON.stringify(lastSignoff, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'review_signoff.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function humanize(s) {
+  return s.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+</script>
+</body>
+</html>

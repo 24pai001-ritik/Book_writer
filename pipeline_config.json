@@ -1,0 +1,163 @@
+{
+  "$schema_version": "1.0",
+  "subjects": {
+    "math": {
+      "spec_dir": "subjects/math/spec",
+      "corpus_dir": "subjects/math/corpus",
+      "runs_dir": "subjects/math/runs",
+      "ngram_index": "subjects/math/spec/ngram_index.sqlite",
+      "images_required": true,
+      "gcs_bucket": "topic-content-images",
+      "gcs_image_path_template": "Grade_{grade}/english/maths/ch{chapter}/",
+      "gcs_fallback_path_templates": [
+        "Grade_{grade}/english/math/ch{chapter}/",
+        "Grade_{grade}/english/mathematics/ch{chapter}/",
+        "Grade_{grade}/english/ch{chapter}/maths/",
+        "Grade_{grade}/english/ch{chapter}/math/"
+      ],
+      "voice_band_for_class": {
+        "5": "5-6", "6": "5-6", "7": "7-8", "8": "7-8", "9": "9-10", "10": "9-10"
+      },
+      "models": {
+        "ingestion": "haiku",
+        "concept_extractor": "opus",
+        "asset_cataloger": "haiku",
+        "asset_concept_mapper": "haiku",
+        "asset_reconciler": "sonnet",
+        "clean_room_author": "opus",
+        "example_generator": "sonnet",
+        "compliance_auditor": "sonnet",
+        "designer_agent": "opus",
+        "ncert_mapper": "haiku",
+        "designer": "none"
+      }
+    },
+    "science": {
+      "spec_dir": "subjects/science/spec",
+      "corpus_dir": "subjects/science/corpus",
+      "runs_dir": "subjects/science/runs",
+      "ngram_index": "subjects/science/spec/ngram_index.sqlite",
+      "images_required": true,
+      "gcs_bucket": "topic-content-images",
+      "gcs_image_path_template": "Grade_{grade}/english/science/ch{chapter}/",
+      "gcs_fallback_path_templates": [
+        "Grade_{grade}/english/ch{chapter}/science/"
+      ],
+      "voice_band_for_class": {
+        "5": "5-6", "6": "5-6", "7": "7-8", "8": "7-8", "9": "9-10", "10": "9-10"
+      },
+      "models": {
+        "ingestion": "haiku",
+        "concept_extractor": "opus",
+        "asset_cataloger": "haiku",
+        "asset_concept_mapper": "haiku",
+        "asset_reconciler": "sonnet",
+        "clean_room_author": "opus",
+        "example_generator": "sonnet",
+        "compliance_auditor": "sonnet",
+        "designer_agent": "opus",
+        "ncert_mapper": "haiku",
+        "designer": "none"
+      }
+    },
+    "social_science": {
+      "spec_dir": "subjects/social_science/spec",
+      "corpus_dir": "subjects/social_science/corpus",
+      "runs_dir": "subjects/social_science/runs",
+      "ngram_index": "subjects/social_science/spec/ngram_index.sqlite",
+      "images_required": true,
+      "gcs_bucket": "topic-content-images",
+      "gcs_image_path_template": "Grade_{grade}/english/social_science/ch{chapter}/",
+      "gcs_fallback_path_templates": [
+        "Grade_{grade}/english/sst/ch{chapter}/",
+        "Grade_{grade}/english/ch{chapter}/social_science/"
+      ],
+      "voice_band_for_class": {
+        "5": "5-6", "6": "5-6", "7": "7-8", "8": "7-8", "9": "9-10", "10": "9-10"
+      },
+      "models": {
+        "ingestion": "haiku",
+        "concept_extractor": "opus",
+        "asset_cataloger": "haiku",
+        "asset_concept_mapper": "haiku",
+        "asset_reconciler": "sonnet",
+        "clean_room_author": "opus",
+        "example_generator": "sonnet",
+        "compliance_auditor": "sonnet",
+        "designer_agent": "opus",
+        "ncert_mapper": "haiku",
+        "designer": "none"
+      }
+    }
+  },
+  "word_budget": {
+    "total_cap_multiplier_of_source": 1.2,
+    "per_tag": {
+      "core":                       { "cap_multiplier": 1.00 },
+      "intuition":                  { "cap_multiplier": 0.04 },
+      "example":                    { "cap_multiplier": 0.08 },
+      "practice":                   { "cap_multiplier": 0.30 },
+      "summary":                    { "cap_multiplier": 0.06 },
+      "callout":                    { "cap_multiplier": 0.04 },
+      "introduction-why":           { "cap_multiplier": 0.04 },
+      "introduction-capabilities":  { "cap_multiplier": 0.05 }
+    }
+  },
+  "voice_global": {
+    "anti_staccato_max_short_ratio": 0.40,
+    "short_sentence_threshold_words": 8,
+    "min_connector_per_paragraph_of_3_plus": 1,
+    "sentence_length_by_band": {
+      "5-6":  { "mean_min": 9,  "mean_max": 14, "hard_cap": 28, "floor": 5 },
+      "7-8":  { "mean_min": 12, "mean_max": 18, "hard_cap": 35, "floor": 6 },
+      "9-10": { "mean_min": 14, "mean_max": 22, "hard_cap": 42, "floor": 7 }
+    }
+  },
+  "image_roles": {
+    "critical":   { "page_width_pct": 80 },
+    "important":  { "page_width_pct": 50 },
+    "decorative": { "page_width_pct": 30 },
+    "optional":   { "page_width_pct": 15 }
+  },
+  "figure_budget": {
+    "max_per_chapter_by_band": { "5-6": 18, "7-8": 22, "9-10": 26 },
+    "max_per_concept": 3,
+    "max_per_page": 2,
+    "min_words_between_figures": 200,
+    "dedup_by_filename_stem": true,
+    "dedup_stem_pattern": "^(.+?)\\.E\\d+$",
+    "fail_threshold_multiplier": 1.10,
+    "warn_threshold_multiplier": 0.85
+  },
+  "chinese_wall": {
+    "ngram_size": 5,
+    "carve_out_lists": [
+      "pipeline/tools/carve_outs_common_english.txt",
+      "pipeline/tools/carve_outs_domain_facts.txt"
+    ],
+    "fail_on_violation": true
+  },
+  "validators": [
+    "pipeline.tools.validators.ngram_overlap",
+    "pipeline.tools.validators.word_budget",
+    "pipeline.tools.validators.coverage",
+    "pipeline.tools.validators.phase_order",
+    "pipeline.tools.validators.image_usage",
+    "pipeline.tools.validators.banned_phrases",
+    "pipeline.tools.validators.humanize_check",
+    "pipeline.tools.validators.readability",
+    "pipeline.tools.validators.values_diversity",
+    "pipeline.tools.validators.distractor_codes",
+    "pipeline.tools.validators.figure_spacing",
+    "pipeline.tools.validators.figure_budget",
+    "pipeline.tools.validators.figure_dedup",
+    "pipeline.tools.validators.figure_collision",
+    "pipeline.tools.validators.unfulfilled_needs",
+    "pipeline.tools.validators.voice_sentence_length",
+    "pipeline.tools.validators.voice_anti_staccato",
+    "pipeline.tools.validators.voice_connector_density",
+    "pipeline.tools.validators.voice_distribution",
+    "pipeline.tools.validators.readability_grade",
+    "pipeline.tools.validators.misconception_closure"
+  ]
+}

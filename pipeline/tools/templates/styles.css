@@ -1,0 +1,77 @@
+/* Chapter renderer — A4 print first, web second. */
+@page { size: A4; margin: 18mm 16mm; }
+
+:root {
+  --ink:        #1c1c1c;
+  --ink-soft:   #4a4a4a;
+  --accent:     #0f5c8a;
+  --accent-soft:#e8f1f7;
+  --rule:       #d6d6d6;
+  --callout-bg: #fff8e6;
+  --callout-bd: #f0c75e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 11pt; line-height: 1.55; color: var(--ink);
+}
+
+article.chapter {
+  max-width: 175mm; margin: 0 auto; padding: 4mm 0 12mm;
+}
+
+h1.chapter-title {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 700; font-size: 26pt; line-height: 1.15;
+  color: var(--accent); margin: 0 0 6mm; letter-spacing: -0.01em;
+}
+
+h2 { font-family: "Inter", system-ui, sans-serif; font-size: 16pt; font-weight: 600; margin: 8mm 0 3mm; }
+h3 { font-family: "Inter", system-ui, sans-serif; font-size: 12pt; font-weight: 600; color: var(--accent); margin: 5mm 0 2mm; }
+
+.phase-label {
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 9pt; color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule); padding-bottom: 1mm; margin-bottom: 2mm;
+}
+
+p { margin: 0 0 3mm; text-align: justify; hyphens: auto; }
+
+p.tag-intuition { color: var(--ink-soft); font-style: italic; }
+p.tag-summary   { font-weight: 500; }
+
+aside.callout {
+  background: var(--callout-bg); border-left: 3px solid var(--callout-bd);
+  padding: 3mm 4mm; margin: 3mm 0; border-radius: 1mm; font-size: 10.5pt;
+}
+
+figure { margin: 4mm auto; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; height: auto; }
+figure.role-critical   { width: 80%; }
+figure.role-important  { width: 50%; }
+figure.role-decorative { width: 30%; }
+figure.role-optional   { width: 15%; }
+
+section.block { page-break-inside: auto; margin: 6mm 0; }
+section.hook { margin-bottom: 6mm; }
+
+section.key-words {
+  background: var(--accent-soft); border-radius: 2mm; padding: 4mm 5mm; margin: 6mm 0;
+  page-break-inside: avoid;
+}
+section.key-words dt { font-weight: 600; margin-top: 1.5mm; }
+section.key-words dd { margin: 0 0 2mm 0; }
+
+section.practice ol { padding-left: 6mm; }
+section.practice li.q-mcq ol.options { list-style: lower-alpha; padding-left: 6mm; margin: 1mm 0 3mm; }
+
+section.misconceptions { font-size: 10pt; color: var(--ink-soft); margin-top: 8mm; }
+
+section.summary { background: #fafafa; padding: 4mm 5mm; border-radius: 2mm; margin: 6mm 0; }
+
+footer, .page-footer { font-size: 8pt; color: #aaa; text-align: center; }
+
+/* keep worked examples together */
+li.q-long, li.q-short, li.worked-example { page-break-inside: avoid; }

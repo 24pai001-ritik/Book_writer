@@ -1,0 +1,108 @@
+{
+  "schema": "misconception-index-1.0",
+  "description": "Misconception catalogue. Each MCQ wrong-answer in a Singularity Chunk maps to a misconception_id here, so the AI tutor can teach from the specific error. Categorised by subject area + skill type. Indian-classroom-grounded.",
+  "version": "1.0",
+  "last_updated": "2026-05",
+  "categories": {
+    "english_literature": [
+      {
+        "id": "lit_theme_001",
+        "label": "Confusing 'theme' with 'plot summary'",
+        "description": "Student answers a theme question by retelling the story instead of identifying the underlying idea.",
+        "remediation_strategy": "Walk back to definition: 'theme is what the story is ABOUT (idea), not what HAPPENS (plot).' Then re-attempt.",
+        "common_in_grades": [5, 6, 7, 8],
+        "indian_classroom_pattern": "Common in students who memorise NCERT 'Working with the text' answer keys."
+      },
+      {
+        "id": "lit_pov_001",
+        "label": "Mistaking author's voice for narrator's voice",
+        "description": "Student treats the narrator's opinion as the author's belief.",
+        "remediation_strategy": "Distinguish 'who is speaking in the story' from 'who wrote the story'. Use clear example.",
+        "common_in_grades": [7, 8, 9, 10]
+      },
+      {
+        "id": "lit_character_001",
+        "label": "Tracking character traits as fixed labels",
+        "description": "Student says 'Sita is brave' as if bravery is a character attribute, missing how character is REVEALED through action.",
+        "remediation_strategy": "Reframe: characters are revealed through what they DO and SAY in specific situations, not by labels.",
+        "common_in_grades": [6, 7, 8]
+      },
+      {
+        "id": "lit_device_001",
+        "label": "Identifying figurative language without explaining effect",
+        "description": "Student spots 'metaphor' but cannot explain why it matters.",
+        "remediation_strategy": "Always pair identification with effect: 'this metaphor compares X to Y, which makes the reader feel/understand Z.'",
+        "common_in_grades": [8, 9, 10]
+      },
+      {
+        "id": "lit_inference_001",
+        "label": "Stopping at literal meaning",
+        "description": "Student gives surface-level answer for inference questions.",
+        "remediation_strategy": "Ask: 'what does the text imply but not state?'",
+        "common_in_grades": [5, 6, 7, 8, 9, 10]
+      }
+    ],
+    "hindi_sahitya": [
+      {
+        "id": "hin_bhaavarth_001",
+        "label": "Bhaavarth as flat prose retelling",
+        "description": "Student writes bhaavarth that just rephrases the verse in modern Hindi without thematic interpretation.",
+        "remediation_strategy": "Bhaavarth = भाव + अर्थ. Both layers required. Show the bhumika tradition example.",
+        "common_in_grades": [6, 7, 8, 9, 10]
+      },
+      {
+        "id": "hin_alankaar_001",
+        "label": "Alankaar identification without function",
+        "description": "Student names the alankaar but doesn't explain its rasa-effect.",
+        "remediation_strategy": "Always pair: 'यह __ अलंकार है क्योंकि ___, और इसका प्रभाव यह है कि ___'",
+        "common_in_grades": [8, 9, 10]
+      },
+      {
+        "id": "hin_chhand_001",
+        "label": "Chhand recognition by line-counting only",
+        "description": "Student counts lines without checking matra/varn count.",
+        "remediation_strategy": "दोहा = 24 मात्राएँ (13+11), सोरठा = 24 मात्राएँ (11+13). Count matraen, not lines.",
+        "common_in_grades": [9, 10]
+      },
+      {
+        "id": "hin_rasa_001",
+        "label": "Rasa identification by character emotion only",
+        "description": "Student identifies rasa from what character feels, missing reader's response.",
+        "remediation_strategy": "Rasa = effect on पाठक/श्रोता, not character's mood directly.",
+        "common_in_grades": [9, 10]
+      }
+    ],
+    "general_reading": [
+      {
+        "id": "gen_vocab_001",
+        "label": "Word meaning from sound, not context",
+        "description": "Student guesses unfamiliar word from how it sounds rather than surrounding sentences.",
+        "remediation_strategy": "Look two sentences before, two after. The meaning is usually defined by neighbours.",
+        "common_in_grades": [5, 6, 7]
+      },
+      {
+        "id": "gen_main_idea_001",
+        "label": "Picking the most-detailed sentence as 'main idea'",
+        "description": "Student selects supporting detail instead of overarching point.",
+        "remediation_strategy": "Main idea is the umbrella; details are what fall under it.",
+        "common_in_grades": [5, 6, 7, 8]
+      }
+    ],
+    "exam_strategy": [
+      {
+        "id": "exam_marks_001",
+        "label": "Equal time across question types regardless of marks",
+        "description": "Student spends same effort on 1-mark MCQ as on 5-mark long-answer.",
+        "remediation_strategy": "Time per question = total time × (marks / total marks)",
+        "common_in_grades": [9, 10]
+      },
+      {
+        "id": "exam_format_001",
+        "label": "Answering 'reference to context' without context anchor",
+        "description": "Student answers RTC question but forgets to identify chapter/character/situation.",
+        "remediation_strategy": "RTC always: (a) where it occurs, (b) who says/thinks, (c) significance.",
+        "common_in_grades": [9, 10]
+      }
+    ]
+  }
+}

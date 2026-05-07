@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path 'c:\\\\Users\\\\DELL\\\\Downloads\\\\book_writer\\\\social_science\\\\ncert' -Recurse)",
+      "Bash(Measure-Object)",
+      "Bash(Select-Object -ExpandProperty Count)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\DELL\\\\Downloads\\\\book_writer\\\\math\\\\reasonify-pipeline\" -Recurse -Directory)",
+      "Bash(Select-Object -First 30)",
+      "Bash(Format-Table FullName)",
+      "Bash(python -m py_compile pipeline/tools/render.py)",
+      "Bash(python -c \"import json; d=json.load\\(open\\('subjects/math/runs/c05_ch08_20260504_185642/03_asset_cataloger.json',encoding='utf-8'\\)\\); a=d.get\\('assets',[]\\); print\\(len\\(a\\)\\); print\\(json.dumps\\(a[0],indent=2,ensure_ascii=False\\)[:600] if a else 'empty'\\)\")",
+      "Bash(ls \"C:/Users/DELL/.claude/skills/\" 2>/dev/null; ls \"C:/Users/DELL/Downloads/book_writer/.claude/skills/\" 2>/dev/null)",
+      "Read(//c/Users/DELL/.claude/**)"
+    ]
+  }
+}

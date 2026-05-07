@@ -1,0 +1,21 @@
+{
+  "agent_id": "05_clean_room_literary_author",
+  "active_version": "v1.0.0",
+  "versions": [
+    "v1.0.0"
+  ],
+  "history": [
+    {
+      "version": "v1.0.0",
+      "registered_at": "2026-05-05T10:41:27.324748+00:00",
+      "notes": "Initial seed from agent_05_author.py inline constants. Tracks PD + IN_COPYRIGHT prologues + 9-section schema.",
+      "char_count": 3732
+    },
+    {
+      "event": "active_changed",
+      "from": null,
+      "to": "v1.0.0",
+      "at": "2026-05-05T10:41:27.324851+00:00"
+    }
+  ]
+}

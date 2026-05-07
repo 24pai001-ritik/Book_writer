@@ -1,0 +1,47 @@
+{
+  "schema": "lit-spec-1.0",
+  "chapter_ref": {
+    "title": "Vocation",
+    "author": "Rabindranath Tagore",
+    "ncert_class": 5,
+    "ncert_textbook": "Santoor",
+    "ncert_edition": "Santoor-2024"
+  },
+  "genre": "poetry",
+  "period_movement": "Bengali Renaissance",
+  "themes": [
+    {"tag": "aspiration", "interpretation": "child's longing for occupations he can observe but not yet enter"},
+    {"tag": "envy of unstructured life", "interpretation": "school-bound child idealises adults who set their own rhythms"},
+    {"tag": "child's-eye perspective", "interpretation": "world made strange by the limits of a child's authority"}
+  ],
+  "craft_elements": {
+    "narrative_voice": "first-person child speaker",
+    "pov": "first",
+    "structure": "tripartite parallel — three vignettes anchored by time of day",
+    "tone": "wistful, gently envious",
+    "devices": ["repetition", "anaphora", "concrete sensory imagery", "diurnal patterning"],
+    "register": "informal but lyrical"
+  },
+  "characters": [
+    {"name": "speaker", "function": "narrator-child", "thematic_role": "voice of the desired-but-blocked"},
+    {"name": "hawker", "function": "object-of-aspiration", "thematic_role": "embodies free movement"},
+    {"name": "gardener", "function": "object-of-aspiration", "thematic_role": "embodies physical autonomy"},
+    {"name": "watchman", "function": "object-of-aspiration", "thematic_role": "embodies wakefulness and authority"}
+  ],
+  "setting": {
+    "type": "Indian lane and school environs",
+    "narrative_role": "scaffold for the speaker's daily routine"
+  },
+  "comparators": [
+    {"author": "William Blake", "work": "Songs of Innocence", "connection": "child voice on adult world", "is_pd": true},
+    {"author": "Robert Louis Stevenson", "work": "A Child's Garden of Verses", "connection": "diurnal child poems", "is_pd": true}
+  ],
+  "moral_rights_critical": false,
+  "bhaavarth_eligibility": "NOT_APPLICABLE",
+  "_self_check": {
+    "contains_ncert_prose": false,
+    "contains_chapter_summary": false,
+    "contains_quoted_dialogue": false,
+    "contains_plot_sequence": false
+  }
+}

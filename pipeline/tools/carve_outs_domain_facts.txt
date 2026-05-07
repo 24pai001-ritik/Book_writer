@@ -1,0 +1,40 @@
+# Domain facts that are unprotectable under merger doctrine.
+# Mathematical / scientific / civic facts whose phrasing is canonical.
+the angles of a triangle
+the sum of the angles
+the boiling point of water
+the freezing point of water
+parallel lines never meet at
+the area of a rectangle
+the area of a circle
+the perimeter of a square
+the speed of light is
+the force of gravity is
+the centre of the earth
+the surface of the earth
+the orbit of the earth
+the constitution of india was
+the parliament of india has
+the supreme court of india
+the largest state in india
+the longest river in india
+photosynthesis is the process by
+mitosis is the process of
+the digestive system breaks down
+the heart pumps blood through
+kg 1 tonne 10 quintals
+1 tonne 10 quintals 1000
+1 kg 1000 g
+1 g 1000 mg
+1 l 1000 ml
+100 kg 1 quintal
+10 quintals 1 tonne
+l 500 ml 2 l
+ml 2 l 800 ml
+500 ml 2 l 800
+2 l 500 ml 2
+and 1 kg 750 g
+1 kg 750 g 1
+500 g 1 kg 750 g
+g 1 kg 750 g 1
+1 kg 250 g and

@@ -1,0 +1,17 @@
+{
+  "schema": "spec-v1",
+  "chapter_ref": {
+    "title": "Vocation",
+    "author": "Rabindranath Tagore",
+    "ncert_class": 5
+  },
+  "themes": [
+    {
+      "tag": "child_perspective"
+    },
+    {
+      "tag": "freedom"
+    }
+  ],
+  "ncert_questions": []
+}

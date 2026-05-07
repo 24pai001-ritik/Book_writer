@@ -1,0 +1,27 @@
+# Common English 5-grams that show up in both source and our output
+# but are unprotectable as ordinary phrasing. Comments start with #.
+in the same way as
+in the same way that
+as you can see in
+as you can see that
+on the other side of
+the number of times you
+the same number of ways
+look at the picture below
+the result of the calculation
+which one of the following
+each of the following statements
+based on what you have
+think about what would happen
+if you do not know
+when you are not sure
+some of the things that
+the rest of the chapter
+at the end of this
+at the start of the
+in the middle of the
+on the right hand side
+on the left hand side
+find the total cost of
+at the end of a
+container can hold 1 l

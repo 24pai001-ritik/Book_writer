@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reasonify.in/schemas/prose-chunk-1.0.json",
+  "title": "Prose Chapter Chunk",
+  "description": "The output of Agent 5 (Clean-Room Literary Author). Every Reasonify English/Hindi chapter chunk must validate against this schema.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "chapter_metadata",
+    "banner_text",
+    "contextual_framing",
+    "thematic_interpretation",
+    "craft_analysis",
+    "character_interpretation",
+    "setting_and_atmosphere",
+    "comparative_analysis",
+    "vocabulary_glosses",
+    "exam_preparation",
+    "_self_check",
+    "production_metadata"
+  ],
+  "properties": {
+    "schema_version": {"const": "prose-chunk-1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "chapter_metadata": {
+      "type": "object",
+      "required": ["title", "author", "ncert_chapter_ref", "reasonify_version", "mode"],
+      "properties": {
+        "title": {"type": "string"},
+        "author": {"type": "string"},
+        "ncert_chapter_ref": {
+          "type": "object",
+          "required": ["class", "textbook", "ch_num"],
+          "properties": {
+            "class": {"type": "integer", "minimum": 5, "maximum": 10},
+            "textbook": {
+              "type": "string",
+              "enum": [
+                "Santoor", "Veena",
+                "Poorvi", "Malhar",
+                "Kaveri", "Ganga",
+                "First Flight", "Footprints",
+                "Beehive", "Moments",
+                "Kshitij 1", "Kritika 1", "Sparsh 1", "Sanchayan 1",
+                "Kshitij 2", "Kritika 2", "Sparsh 2", "Sanchayan 2"
+              ]
+            },
+            "ch_num": {"type": ["integer", "string"]}
+          }
+        },
+        "reasonify_version": {"type": "string", "pattern": "^\\d+\\.\\d+$"},
+        "mode": {"enum": ["PD", "IN_COPYRIGHT"]}
+      }
+    },
+    "banner_text": {
+      "type": "string",
+      "description": "Mandatory banner string. Exact wording per language. For IN_COPYRIGHT mode, must be present and exact."
+    },
+    "contextual_framing": {
+      "type": "string",
+      "description": "200-400 words. Author + period + work-in-oeuvre + curricular framing.",
+      "minLength": 800,
+      "maxLength": 4000
+    },
+    "thematic_interpretation": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["theme_id", "theme_label", "commentary"],
+        "properties": {
+          "theme_id": {"type": "string"},
+          "theme_label": {"type": "string"},
+          "commentary": {"type": "string", "minLength": 200}
+        }
+      }
+    },
+    "craft_analysis": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["craft_id", "type_frequency_effect", "elaboration"],
+        "properties": {
+          "craft_id": {"type": "string"},
+          "category": {"type": "string"},
+          "type_frequency_effect": {
+            "type": "string",
+            "description": "Format: 'Type — Frequency — Effect'"
+          },
+          "elaboration": {"type": "string"}
+        }
+      }
+    },
+    "character_interpretation": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["char_id", "function", "trait_cluster_abstract", "thematic_significance"],
+        "properties": {
+          "char_id": {"type": "string"},
+          "function": {"type": "string"},
+          "trait_cluster_abstract": {
+            "type": "array",
+            "items": {"type": "string"},
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "thematic_significance": {"type": "string"}
+        }
+      }
+    },
+    "setting_and_atmosphere": {
+      "type": "string",
+      "description": "Interpretive prose. NOT scene reproduction.",
+      "minLength": 100
+    },
+    "comparative_analysis": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["anchor_id", "anchor_author", "anchor_work", "anchor_pd_status", "pairing_commentary"],
+        "properties": {
+          "anchor_id": {"type": "string"},
+          "anchor_author": {"type": "string"},
+          "anchor_work": {"type": "string"},
+          "anchor_pd_status": {"type": "string"},
+          "anchor_quote": {"type": ["string", "null"]},
+          "anchor_quote_wordcount": {"type": ["integer", "null"], "maximum": 25},
+          "pairing_commentary": {"type": "string"}
+        }
+      }
+    },
+    "vocabulary_glosses": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["word", "part_of_speech", "gloss", "example_in_dictionary_form"],
+        "properties": {
+          "word": {"type": "string"},
+          "part_of_speech": {"type": "string"},
+          "gloss": {"type": "string"},
+          "example_in_dictionary_form": {"type": "string"}
+        }
+      }
+    },
+    "exam_preparation": {
+      "type": "object",
+      "required": ["ncert_questions_addressed", "reasonify_originals"],
+      "properties": {
+        "ncert_questions_addressed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ncert_qid", "interpretive_answer", "bloom", "marks"],
+            "properties": {
+              "ncert_qid": {"type": "string"},
+              "interpretive_answer": {"type": "string"},
+              "bloom": {"enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"]},
+              "marks": {"type": "integer", "minimum": 1, "maximum": 10}
+            }
+          }
+        },
+        "reasonify_originals": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": ["id", "question", "type", "bloom"],
+            "properties": {
+              "id": {"type": "string"},
+              "question": {"type": "string"},
+              "type": {"enum": ["literal", "inferential", "vocabulary", "appreciation", "transfer", "hots", "comparative"]},
+              "bloom": {"enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"]}
+            }
+          }
+        }
+      }
+    },
+    "_self_check": {
+      "type": "object",
+      "required": [
+        "banner_present",
+        "wordcount_total",
+        "wordcount_within_budget",
+        "in_copyright_quotes_zero",
+        "pd_quotes_count",
+        "pd_quote_words_total",
+        "max_quote_words",
+        "one_quote_per_source",
+        "plot_summary_present",
+        "character_arc_present",
+        "scene_paraphrase_present",
+        "banned_phrases_check"
+      ],
+      "properties": {
+        "banner_present": {"type": "boolean"},
+        "wordcount_total": {"type": "integer"},
+        "wordcount_within_budget": {"type": "boolean"},
+        "in_copyright_quotes_zero": {"type": "boolean"},
+        "pd_quotes_count": {"type": "integer", "maximum": 4},
+        "pd_quote_words_total": {"type": "integer", "maximum": 100},
+        "max_quote_words": {"type": "integer", "maximum": 25},
+        "one_quote_per_source": {"type": "boolean"},
+        "plot_summary_present": {"type": "boolean"},
+        "character_arc_present": {"type": "boolean"},
+        "scene_paraphrase_present": {"type": "boolean"},
+        "banned_phrases_check": {"enum": ["passed", "failed"]}
+      }
+    },
+    "production_metadata": {
+      "type": "object",
+      "required": ["generated_at_utc", "writer_version", "writer_input_hash", "spec_input_hash", "voice_doc_version"],
+      "properties": {
+        "generated_at_utc": {"type": "string", "format": "date-time"},
+        "writer_version": {"type": "string"},
+        "writer_input_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "spec_input_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "voice_doc_version": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "description": "IN_COPYRIGHT mode — every load-bearing self_check field MUST be safe (false where false is safe; true where true is safe).",
+      "if": {
+        "properties": {
+          "chapter_metadata": {
+            "properties": {
+              "mode": {"const": "IN_COPYRIGHT"}
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "_self_check": {
+            "properties": {
+              "banner_present": {"const": true},
+              "wordcount_within_budget": {"const": true},
+              "in_copyright_quotes_zero": {"const": true},
+              "plot_summary_present": {"const": false},
+              "character_arc_present": {"const": false},
+              "scene_paraphrase_present": {"const": false},
+              "banned_phrases_check": {"const": "passed"},
+              "one_quote_per_source": {"const": true}
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "PD mode — relaxed plot/character/scene constraints, but quotation caps still apply.",
+      "if": {
+        "properties": {
+          "chapter_metadata": {
+            "properties": {
+              "mode": {"const": "PD"}
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "_self_check": {
+            "properties": {
+              "wordcount_within_budget": {"const": true},
+              "banned_phrases_check": {"const": "passed"},
+              "one_quote_per_source": {"const": true}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

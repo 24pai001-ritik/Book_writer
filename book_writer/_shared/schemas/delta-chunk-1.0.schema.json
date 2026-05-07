@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reasonify.example/schemas/delta-chunk-1.0.schema.json",
+  "title": "Delta Chunk 1.0",
+  "description": "An overlay chunk that augments or replaces sections of a base Singularity Chunk for a specific learner profile. Used by Singularity to adapt content without duplicating the entire chunk tree. Storage model: deltas are NOT independent chunks — they reference a base_chunk_id and are applied AT TUTOR-RENDER-TIME, not at storage-time.",
+  "type": "object",
+  "required": ["schema", "id", "base_chunk_id", "learner_profile", "overlay_sections", "_self_check"],
+  "properties": {
+    "schema": { "const": "delta-chunk-1.0" },
+    "id": { "type": "string" },
+    "base_chunk_id": {
+      "type": "string",
+      "description": "The Singularity Chunk this delta overlays. Hard reference. If base chunk regenerates, this delta MUST be re-validated."
+    },
+    "base_chunk_hash": {
+      "type": "string",
+      "description": "SHA-256 of the base chunk at delta-creation-time. Used to detect base-chunk drift."
+    },
+    "learner_profile": {
+      "type": "object",
+      "required": ["target_audience"],
+      "properties": {
+        "target_audience": {
+          "enum": ["struggling_learner", "advanced_learner", "ESL_learner", "language_2_speaker", "remediation_after_error", "exam_revision"]
+        },
+        "trigger_conditions": {
+          "type": "array",
+          "description": "Logical conditions under which Singularity should apply this delta",
+          "items": {
+            "type": "object",
+            "properties": {
+              "signal": { "type": "string" },
+              "threshold": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "overlay_sections": {
+      "type": "object",
+      "description": "Which sections of the base chunk this delta replaces or augments. Mode determines behaviour.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["mode", "content"],
+        "properties": {
+          "mode": { "enum": ["replace", "augment_before", "augment_after", "interleave"] },
+          "content": { "type": "string" }
+        }
+      }
+    },
+    "extra_examples": {
+      "type": "array",
+      "description": "For struggling/ESL — additional concrete examples not in base chunk",
+      "items": { "type": "string" }
+    },
+    "extra_misconception_probes": {
+      "type": "array",
+      "description": "Additional Socratic probes for the target audience",
+      "items": { "type": "string" }
+    },
+    "vocabulary_simplifications": {
+      "type": "array",
+      "description": "For ESL/L2: simpler synonym mappings",
+      "items": {
+        "type": "object",
+        "properties": {
+          "original": { "type": "string" },
+          "simplified": { "type": "string" }
+        }
+      }
+    },
+    "advanced_extensions": {
+      "type": "array",
+      "description": "For advanced learner: deeper questions, comparative literature, cross-subject hooks",
+      "items": { "type": "string" }
+    },
+    "estimated_extra_minutes": { "type": "integer" },
+    "_self_check": {
+      "type": "object",
+      "required": ["voice_match_with_base", "no_contradiction_with_base", "no_new_ncert_prose"],
+      "properties": {
+        "voice_match_with_base": { "type": "boolean" },
+        "no_contradiction_with_base": { "type": "boolean" },
+        "no_new_ncert_prose": { "type": "boolean" }
+      }
+    }
+  }
+}

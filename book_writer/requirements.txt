@@ -1,0 +1,42 @@
+# Reasonify English/Hindi Pipeline — Python dependencies
+# Tested on Python 3.10+
+
+# ---- LLM clients ----
+anthropic>=0.40.0
+google-generativeai>=0.8.0  # optional, for Gemini fallback
+
+# ---- PDF extraction ----
+pdfplumber>=0.11.0          # primary text extractor
+pypdf>=4.0.0                # fallback
+pytesseract>=0.3.10         # OCR for image-heavy NCERT chapters
+Pillow>=10.0.0              # image handling for OCR
+
+# ---- Embeddings + similarity ----
+sentence-transformers>=2.6.0
+numpy>=1.24.0
+scikit-learn>=1.3.0         # cosine, alignment
+
+# ---- HTTP + parsing for PD source fetch ----
+requests>=2.31.0
+beautifulsoup4>=4.12.0      # Hindi Samay / Kavita Kosh / Wikisource HTML parsing
+lxml>=5.0.0                 # faster bs4 parser backend
+
+# ---- Indic NLP ----
+indic-nlp-library>=0.92     # Hindi tokenization + normalization
+# Note: also requires `indic_nlp_resources` repo; see hindi/tools/_common/setup.md
+
+# ---- Schema validation ----
+jsonschema>=4.20.0
+
+# ---- Provenance / OTS ----
+opentimestamps-client>=0.7.0
+# CLI tool also needs to be on PATH: pip install opentimestamps-client installs `ots`
+
+# ---- Devanagari + Unicode ----
+# unicodedata is stdlib; no extra dep
+# fontTools optional for font inspection
+fonttools>=4.45.0           # optional, for OFL font verification
+
+# ---- Devel + testing ----
+pytest>=7.4.0
+pytest-asyncio>=0.21.0

@@ -1,0 +1,30 @@
+{
+  "schema": "lit-qbank-1.0",
+  "ncert_wordcount": 280,
+  "questions": [
+    {
+      "id": "q1",
+      "stem": "What does the speaker want to be when he grows up?",
+      "section_label": "Working with the poem",
+      "blooms_level": "comprehension",
+      "marks": 2,
+      "question_type": "short_answer"
+    },
+    {
+      "id": "q2",
+      "stem": "Why does the speaker envy the hawker?",
+      "section_label": "Working with the poem",
+      "blooms_level": "analysis",
+      "marks": 3,
+      "question_type": "short_answer"
+    },
+    {
+      "id": "q3",
+      "stem": "Pick out lines that show the speaker's daily routine.",
+      "section_label": "Working with the poem",
+      "blooms_level": "comprehension",
+      "marks": 4,
+      "question_type": "reference_to_context"
+    }
+  ]
+}

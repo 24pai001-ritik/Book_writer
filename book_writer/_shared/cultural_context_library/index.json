@@ -1,0 +1,193 @@
+{
+  "schema": "cultural-context-library-1.0",
+  "description": "Indian cultural scenarios for use as examples in Reasonify chunks. Indexed by subject/grade/concept. Replaces generic Western defaults. Each scenario is a self-contained vignette (50-150 words) that an Agent 5 prompt can pull verbatim or adapt.",
+  "version": "1.0",
+  "last_updated": "2026-05",
+  "rules": {
+    "diversity": "≥30% non-Hindu-coded names by default; ≥40% in Cl 5-7. Mix urban/rural/coastal/hill regions. Gender balance enforced at corpus level.",
+    "freshness": "Use post-2020 references where relevant (UPI, COVID-era schooling, gig economy, EV transition, climate events). Avoid pre-1991 economic-liberalisation defaults.",
+    "voice": "Each scenario must match Reasonify's house voice — concrete, sensory, specific. Banned: 'a typical Indian student named Ravi'."
+  },
+  "scenarios": [
+    {
+      "id": "ccl_kirana_001",
+      "category": "economics_and_calculation",
+      "title": "Kirana store credit ledger",
+      "applicable_subjects": ["math_arithmetic", "math_algebra", "english_reading", "civics"],
+      "applicable_grades": [5, 6, 7, 8],
+      "applicable_concepts": ["addition", "subtraction", "credit_and_debt", "informal_economy", "everyday_math"],
+      "scenario_text": "Sajida runs the kirana shop at the corner of Lallu Mistry Lane in Bhopal. She keeps a brown notebook by the gas-lighter where she writes down credit for the families on her lane — Rs. 320 to the Pillai house for the week, Rs. 175 to the Khans on Saturday. Every fortnight on payday she totals the columns with the back of a pencil. Sometimes the total is wrong by ten rupees and she reads the page upside down to find what she missed.",
+      "diversity_signal": "Muslim woman shop-owner; mixed-religion clientele",
+      "post_2020_relevant": false,
+      "wordcount": 78
+    },
+    {
+      "id": "ccl_kirana_002",
+      "category": "economics_and_calculation",
+      "title": "UPI vs cash at the kirana",
+      "applicable_subjects": ["math_arithmetic", "civics", "economics"],
+      "applicable_grades": [6, 7, 8, 9, 10],
+      "applicable_concepts": ["digital_payment", "percentage", "modern_economy"],
+      "scenario_text": "At Krishan Singh's grocery in Sector 12 Chandigarh, the shop has two QR codes pasted on the counter — one for the shop UPI, one for his daughter's college fees. Customers tap their phones; the speakers say the amount in Hindi. He still keeps his green ledger book under the counter, but most months only three families pay in cash now, mostly the older couples who don't trust phone money.",
+      "diversity_signal": "Sikh shop-owner; intergenerational tech adoption",
+      "post_2020_relevant": true,
+      "wordcount": 71
+    },
+    {
+      "id": "ccl_monsoon_001",
+      "category": "weather_and_nature",
+      "title": "Monsoon arrival in Mumbai",
+      "applicable_subjects": ["english_reading", "geography", "science_water_cycle"],
+      "applicable_grades": [5, 6, 7, 8, 9, 10],
+      "applicable_concepts": ["water_cycle", "seasonal_change", "urban_flooding", "atmospheric_pressure"],
+      "scenario_text": "The first day of June the Mahim signal switches from amber to red and the Andheri local stalls between stations. Rajesh, twelve years old, presses his forehead to the train window and watches the puddles climb the steps of houses he doesn't know. By Bandra the rain comes sideways and the stationmaster's umbrella inverts. His mother will be waiting at Borivali with a plastic bag tied around his school bag.",
+      "diversity_signal": "Working-class urban Mumbai",
+      "post_2020_relevant": false,
+      "wordcount": 73
+    },
+    {
+      "id": "ccl_ipl_001",
+      "category": "sports_and_statistics",
+      "title": "IPL strike rate",
+      "applicable_subjects": ["math_statistics", "math_arithmetic", "english_reading"],
+      "applicable_grades": [7, 8, 9, 10],
+      "applicable_concepts": ["averages", "ratio", "percentage", "data_interpretation"],
+      "scenario_text": "Aarya keeps a green notebook of every Rajasthan Royals match. After the team chase against Mumbai he calculates Sanju Samson's strike rate — 38 runs off 21 balls, which is roughly 181. He compares it with Kohli's that night — 52 off 39, which is 133. His sister, four years older, says strike rate alone never tells the whole story; you have to ask what the ball did.",
+      "diversity_signal": "Sister explaining cricket to brother — quiet gender-flip",
+      "post_2020_relevant": true,
+      "wordcount": 70
+    },
+    {
+      "id": "ccl_farm_001",
+      "category": "agriculture_and_rural_life",
+      "title": "Wheat harvest in Punjab",
+      "applicable_subjects": ["geography", "economics", "science_biology", "english_reading"],
+      "applicable_grades": [6, 7, 8, 9, 10],
+      "applicable_concepts": ["agriculture", "seasonal_labour", "MSP", "supply_chain"],
+      "scenario_text": "By the third week of April Hardeep's family had cut the wheat from the south fields and stacked the bundles taller than the tractor. The mandi at Khanna would open Tuesday for sarkari procurement. His grandfather still walked the inspector through the bundles by smell — saying which had dried right and which had taken too much sun on Wednesday afternoon. The new MSP was Rs. 2275 a quintal that year.",
+      "diversity_signal": "Sikh farming family; government-procurement system",
+      "post_2020_relevant": true,
+      "wordcount": 71
+    },
+    {
+      "id": "ccl_school_001",
+      "category": "school_and_classroom",
+      "title": "Government school morning assembly",
+      "applicable_subjects": ["english_reading", "civics", "social_studies"],
+      "applicable_grades": [5, 6, 7, 8],
+      "applicable_concepts": ["school_routine", "rural_education", "mid_day_meal", "national_anthem"],
+      "scenario_text": "At the GMHS school in Kalavakkam, the bell at 8:55 brought four hundred children into rows on the cement courtyard. The teacher Shubhalakshmi ma'am led the prayer in Tamil and English, then the national anthem — feet square, arms straight. Behind the assembly the cooks were already turning the sambhar in a steel vessel taller than a child. The mid-day meal would arrive at noon: rice, sambhar, two papadams.",
+      "diversity_signal": "Tamil rural government school; female teacher",
+      "post_2020_relevant": false,
+      "wordcount": 71
+    },
+    {
+      "id": "ccl_festival_001",
+      "category": "festivals_and_celebration",
+      "title": "Eid morning preparations",
+      "applicable_subjects": ["english_reading", "civics", "hindi_sahitya"],
+      "applicable_grades": [5, 6, 7, 8, 9, 10],
+      "applicable_concepts": ["family_celebration", "religious_diversity", "food_and_culture"],
+      "scenario_text": "By 4:30 the kitchen smelled of cardamom. Ammi was straining the seviyan from the steel colander while Abba ironed the kurtas in the hall — three of them, hung on the curtain rod. The youngest, Saira, stood on a stool to reach the small mirror, applying surma carefully. By six the entire mohalla would walk together to the Eidgah, and by seven there would be bear-hugs at every corner — neighbour, milkman, the Hindu doctor from house number eight.",
+      "diversity_signal": "Muslim family; mixed-religion neighbourhood",
+      "post_2020_relevant": false,
+      "wordcount": 79
+    },
+    {
+      "id": "ccl_tribal_001",
+      "category": "regional_and_tribal",
+      "title": "Sohrai harvest festival, Jharkhand",
+      "applicable_subjects": ["english_reading", "social_studies", "geography"],
+      "applicable_grades": [7, 8, 9, 10],
+      "applicable_concepts": ["tribal_culture", "harvest_festival", "indigenous_art"],
+      "scenario_text": "In the Santhal village of Hazaribagh in late October, the women repaint the mud walls of every house in the Sohrai style — black bulls running across white walls, deer with antlers like branches, peacocks above doorframes. Birsa-da's grandmother is teaching her to grind the colour from the red soil at the edge of the forest. The festival is for the cattle who pulled the plough through Bhadon and Aswin.",
+      "diversity_signal": "Tribal/adivasi context; intergenerational artistic transmission",
+      "post_2020_relevant": false,
+      "wordcount": 70
+    },
+    {
+      "id": "ccl_fishing_001",
+      "category": "agriculture_and_rural_life",
+      "title": "Trawler at Cochin port",
+      "applicable_subjects": ["geography", "english_reading", "economics"],
+      "applicable_grades": [6, 7, 8, 9, 10],
+      "applicable_concepts": ["fishing_economy", "coastal_life", "supply_chain"],
+      "scenario_text": "The trawler Karuthamma docks at Munambam pier at four in the morning. By 4:30 the auction begins — boxes of pomfret, prawns, and the night's gut of mathi packed in melting ice. Joseph keeps the ledger; Beena calls the prices from a corner of the shed. The Kuwait container truck reverses up by five for the export portion, leaving the mid-grade for the Ernakulam wholesalers.",
+      "diversity_signal": "Christian Kerala coastal community; export economy",
+      "post_2020_relevant": false,
+      "wordcount": 67
+    },
+    {
+      "id": "ccl_metro_001",
+      "category": "urban_modern_life",
+      "title": "Metro morning commute, Bangalore",
+      "applicable_subjects": ["english_reading", "civics", "geography"],
+      "applicable_grades": [7, 8, 9, 10],
+      "applicable_concepts": ["urban_planning", "public_transport", "modern_indian_city"],
+      "scenario_text": "Megha boards the purple line at Trinity station at 8:42, opposite the office crowd flowing the other way. Three days a week she goes to Anand Rao for college, two days to her grandmother's flat in Indiranagar. The voice over the speakers says the next station in three languages — Kannada, Hindi, English — and she has stopped hearing the third one. At MG Road the train empties; at Cubbon Park a man boards with a bansuri tucked through his jhola.",
+      "diversity_signal": "Working young woman; trilingual environment",
+      "post_2020_relevant": true,
+      "wordcount": 80
+    },
+    {
+      "id": "ccl_himalaya_001",
+      "category": "regional_and_tribal",
+      "title": "Apple harvest in Himachal",
+      "applicable_subjects": ["geography", "economics", "english_reading"],
+      "applicable_grades": [6, 7, 8, 9, 10],
+      "applicable_concepts": ["mountain_economy", "horticulture", "altitude_and_climate"],
+      "scenario_text": "By September the slopes above Rohru are red with Royal Delicious. Tashi and her father carry crates down the steep cobbled path to the road where the truck will come from Solan. They start before the dew burns off because the apples bruise less when cold. Behind the orchard, the snowline of the Dhauladhar is already returning. The truck driver is from Punjab and brings news from the plains.",
+      "diversity_signal": "Himachali woman labourer; cross-state economic chain",
+      "post_2020_relevant": false,
+      "wordcount": 68
+    },
+    {
+      "id": "ccl_tech_001",
+      "category": "modern_economy_and_tech",
+      "title": "Gig delivery rider in Hyderabad",
+      "applicable_subjects": ["english_reading", "economics", "civics"],
+      "applicable_grades": [8, 9, 10],
+      "applicable_concepts": ["gig_economy", "modern_labour", "platform_capitalism"],
+      "scenario_text": "Mehboob's helmet cam blinks green when the next ping comes — Banjara Hills, two-rupee tip, ETA twelve minutes. He has been riding since six. The app does not pay for the kilometres he rides empty between drops. By the time the lunch rush ends he has done eleven deliveries; the screen says Rs. 480. His brother is doing the same job in Pune, and they call after midnight to compare which app pays better that week.",
+      "diversity_signal": "Muslim gig worker; sibling labour migration",
+      "post_2020_relevant": true,
+      "wordcount": 79
+    },
+    {
+      "id": "ccl_classroom_001",
+      "category": "school_and_classroom",
+      "title": "Online school during COVID, 2021",
+      "applicable_subjects": ["english_reading", "civics", "general"],
+      "applicable_grades": [7, 8, 9, 10],
+      "applicable_concepts": ["digital_divide", "remote_learning", "modern_history"],
+      "scenario_text": "Padma's school had been online since April. The math teacher's WhatsApp message arrived every morning at 8:55 — the meeting link, always the same. But in their courtyard there was only one phone, and her brother had board exams. So three days a week she did her algebra on paper at the neighbour's house, where the wifi worked, and copied the questions from her brother's screenshots in the evening.",
+      "diversity_signal": "Rural digital divide; sibling resource allocation",
+      "post_2020_relevant": true,
+      "wordcount": 71
+    },
+    {
+      "id": "ccl_railway_001",
+      "category": "infrastructure_and_travel",
+      "title": "Long-distance train journey",
+      "applicable_subjects": ["english_reading", "geography", "social_studies"],
+      "applicable_grades": [5, 6, 7, 8, 9, 10],
+      "applicable_concepts": ["indian_railways", "geography_journey", "regional_diversity"],
+      "scenario_text": "The Howrah-Ahmedabad Express stopped at Bilaspur at 2:15 in the morning. The chai-wallahs walked the length of the platform shouting in Chhattisgarhi, Hindi, and a few words of broken English for the passengers headed west. Ramya, awake on the upper berth, pressed her cheek to the cold steel rail and looked at the timetable taped to the corridor. Two more nights to Ahmedabad. Six more states to cross.",
+      "diversity_signal": "Cross-regional travel; multilingual platform vendors",
+      "post_2020_relevant": false,
+      "wordcount": 71
+    },
+    {
+      "id": "ccl_school_002",
+      "category": "school_and_classroom",
+      "title": "Cl 5 maths class with abacus",
+      "applicable_subjects": ["math_arithmetic"],
+      "applicable_grades": [5, 6, 7],
+      "applicable_concepts": ["place_value", "addition", "mental_math", "abacus_method"],
+      "scenario_text": "Anitha ma'am held the abacus up to the class — wooden, with a heavy wire and ten beads on each rod. 'See, beta, the units row goes here. Now if I want to make twenty-three, I push two beads up on the tens and three beads up on the units.' Forty children in the room copied the gesture in the air with their hands. By the end of the week even Razia, who had been struggling, could read three-digit numbers off a face turned away.",
+      "diversity_signal": "Female teacher; named struggling student; concrete physical method",
+      "post_2020_relevant": false,
+      "wordcount": 88
+    }
+  ]
+}

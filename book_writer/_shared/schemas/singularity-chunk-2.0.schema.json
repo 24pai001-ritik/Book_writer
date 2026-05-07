@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reasonify.example/schemas/singularity-chunk-2.0.schema.json",
+  "title": "Singularity Chunk 2.0",
+  "description": "The canonical content unit for Reasonify Books AND Singularity AI tutor. Extends prose-chunk-1.0 with AI-tutor-consumption fields: prerequisite/successor edges, distractor diagnostics, multiple solution paths, tutor session modes, delta-overlay support, and adaptive-teaching metadata. The same chunk renders to (a) book page, (b) AI tutor context, (c) workbook.",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "chapter_metadata",
+    "knowledge_graph",
+    "contextual_framing",
+    "thematic_interpretation",
+    "craft_analysis",
+    "character_interpretation",
+    "setting_and_atmosphere",
+    "comparative_analysis",
+    "vocabulary_glosses",
+    "exam_preparation",
+    "tutor_metadata",
+    "_self_check"
+  ],
+  "properties": {
+    "schema": { "const": "singularity-chunk-2.0" },
+    "id": {
+      "type": "string",
+      "description": "Stable UUID. Used as chunk reference across the knowledge graph."
+    },
+    "chapter_metadata": {
+      "type": "object",
+      "required": ["title", "author", "ncert_class", "ncert_textbook", "ncert_edition", "mode", "language"],
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "ncert_class": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "ncert_textbook": { "type": "string" },
+        "ncert_chapter_id": { "type": "string" },
+        "ncert_edition": { "type": "string" },
+        "mode": { "enum": ["PD", "IN_COPYRIGHT"] },
+        "language": { "enum": ["english", "hindi"] },
+        "estimated_minutes": { "type": "integer", "minimum": 1, "maximum": 240 }
+      }
+    },
+    "knowledge_graph": {
+      "type": "object",
+      "description": "Edges to other chunks for AI tutor sequencing.",
+      "required": ["prerequisite_chunks", "successor_chunks"],
+      "properties": {
+        "prerequisite_chunks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["chunk_id", "relation"],
+            "properties": {
+              "chunk_id": { "type": "string" },
+              "relation": { "enum": ["hard_prereq", "soft_prereq", "concept_dependency"] },
+              "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "successor_chunks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["chunk_id", "relation"],
+            "properties": {
+              "chunk_id": { "type": "string" },
+              "relation": { "enum": ["natural_next", "extension", "deeper_exploration", "cross_subject"] }
+            }
+          }
+        },
+        "concepts_introduced": { "type": "array", "items": { "type": "string" } },
+        "concepts_reinforced": { "type": "array", "items": { "type": "string" } },
+        "concepts_assumed": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "banner": { "type": "string", "description": "IN_COPYRIGHT mode banner (verbatim required)." },
+    "contextual_framing": { "type": "string" },
+    "thematic_interpretation": { "type": "string" },
+    "craft_analysis": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": {
+            "main_analysis": { "type": "string" },
+            "4a_bhaavarth": { "type": "object" }
+          }
+        }
+      ]
+    },
+    "character_interpretation": { "type": "string" },
+    "setting_and_atmosphere": { "type": "string" },
+    "comparative_analysis": { "type": "string" },
+    "vocabulary_glosses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["word", "gloss"],
+        "properties": {
+          "word": { "type": "string" },
+          "gloss": { "type": "string" },
+          "etymology_note": { "type": "string" },
+          "usage_examples": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "exam_preparation": {
+      "type": "object",
+      "required": ["ncert_questions_addressed", "reasonify_original_questions"],
+      "properties": {
+        "ncert_questions_addressed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["question_id", "approach"],
+            "properties": {
+              "question_id": { "type": "string" },
+              "approach": { "type": "string" }
+            }
+          }
+        },
+        "reasonify_original_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["stem", "blooms_level", "marks", "answer_paths"],
+            "properties": {
+              "id": { "type": "string" },
+              "stem": { "type": "string" },
+              "blooms_level": {
+                "enum": ["recall", "comprehension", "application", "analysis", "evaluation", "synthesis"]
+              },
+              "marks": { "type": "integer" },
+              "difficulty_band": { "enum": ["easy", "medium", "hard", "board"] },
+              "answer_paths": {
+                "type": "array",
+                "description": "Multiple solution paths — algebraic + geometric + intuitive for math; thematic + craft + comparative for literature.",
+                "items": {
+                  "type": "object",
+                  "required": ["approach_name", "steps", "ideal_for"],
+                  "properties": {
+                    "approach_name": { "type": "string" },
+                    "ideal_for": { "type": "string", "description": "When to prefer this approach (learner profile or problem feature)" },
+                    "steps": { "type": "array", "items": { "type": "string" } },
+                    "common_mistake": { "type": "string" }
+                  }
+                },
+                "minItems": 1
+              },
+              "distractor_diagnostics": {
+                "type": "object",
+                "description": "For MCQs: each wrong-answer maps to a misconception_id so AI tutor can teach from errors.",
+                "properties": {
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["option_label", "text", "is_correct"],
+                      "properties": {
+                        "option_label": { "type": "string", "pattern": "^[A-D]$" },
+                        "text": { "type": "string" },
+                        "is_correct": { "type": "boolean" },
+                        "misconception_id": {
+                          "type": "string",
+                          "description": "Reference into _shared/misconceptions/index.json. Required if is_correct=false."
+                        },
+                        "remediation_chunk_id": {
+                          "type": "string",
+                          "description": "Chunk to send the student to if they pick this distractor"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tutor_metadata": {
+      "type": "object",
+      "description": "AI-tutor-only fields (book renderer ignores).",
+      "required": ["session_modes", "tutor_prompts"],
+      "properties": {
+        "session_modes": {
+          "type": "object",
+          "description": "Per-mode prompt fragments. Singularity selects mode based on student state.",
+          "properties": {
+            "lecture": { "type": "string", "description": "When student is new to the chapter — explainer-led" },
+            "explore": { "type": "string", "description": "When student wants to dig deeper — Socratic" },
+            "supportive": { "type": "string", "description": "When student is struggling — scaffolded" },
+            "revise": { "type": "string", "description": "When student is preparing for exam — recap" },
+            "testing": { "type": "string", "description": "When student is in assessment mode — diagnostic" }
+          }
+        },
+        "tutor_prompts": {
+          "type": "object",
+          "properties": {
+            "session_opener": { "type": "string", "description": "How AI tutor begins this chapter" },
+            "misconception_probes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["misconception_id", "probe_question"],
+                "properties": {
+                  "misconception_id": { "type": "string" },
+                  "probe_question": { "type": "string" },
+                  "expected_correct_signal": { "type": "string" }
+                }
+              }
+            },
+            "socratic_checks": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Open-ended questions to verify understanding"
+            },
+            "section_transitions": {
+              "type": "object",
+              "description": "How AI tutor moves between chunk sections in a session.",
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        },
+        "adaptive_difficulty": {
+          "type": "object",
+          "description": "Difficulty calibration data for adaptive sequencing.",
+          "properties": {
+            "concept_difficulty_estimate": { "type": "number", "minimum": 0, "maximum": 1 },
+            "prerequisites_assumed_strength": { "type": "string", "enum": ["weak", "moderate", "strong"] },
+            "estimated_minutes_struggling": { "type": "integer" },
+            "estimated_minutes_typical": { "type": "integer" },
+            "estimated_minutes_advanced": { "type": "integer" }
+          }
+        },
+        "delta_overlays": {
+          "type": "array",
+          "description": "References to delta chunks that overlay this base chunk for different learner profiles.",
+          "items": {
+            "type": "object",
+            "required": ["delta_chunk_id", "overlay_for"],
+            "properties": {
+              "delta_chunk_id": { "type": "string" },
+              "overlay_for": {
+                "enum": ["struggling_learner", "advanced_learner", "ESL_learner", "language_2_speaker"]
+              },
+              "overlay_sections": {
+                "type": "array",
+                "description": "Which sections of the base chunk this delta replaces or augments",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cultural_context_used": {
+      "type": "array",
+      "description": "References into _shared/cultural_context_library — provenance for cultural examples.",
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "section_used_in"],
+        "properties": {
+          "scenario_id": { "type": "string" },
+          "section_used_in": { "type": "string" }
+        }
+      }
+    },
+    "_self_check": {
+      "type": "object",
+      "required": [
+        "voice_match",
+        "wordcount_within_budget",
+        "no_ncert_prose_reproduced",
+        "banner_present_if_required",
+        "all_questions_have_answer_paths",
+        "all_mcq_distractors_have_misconception_id",
+        "knowledge_graph_complete"
+      ],
+      "properties": {
+        "voice_match": { "type": "boolean" },
+        "wordcount_within_budget": { "type": "boolean" },
+        "no_ncert_prose_reproduced": { "type": "boolean" },
+        "banner_present_if_required": { "type": "boolean" },
+        "all_questions_have_answer_paths": { "type": "boolean" },
+        "all_mcq_distractors_have_misconception_id": { "type": "boolean" },
+        "knowledge_graph_complete": { "type": "boolean" }
+      }
+    }
+  }
+}
